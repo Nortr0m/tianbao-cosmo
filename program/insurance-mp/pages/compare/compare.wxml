@@ -78,6 +78,7 @@
     <!-- 底部提示 -->
     <view class="compare-footer">
       <text class="compare-footer__tip">绿色标注为优势项</text>
+      <text class="compare-footer__tip">免责声明：对比结果基于平台收录的产品信息整理，仅供参考，不构成投保建议；投保前请以各公司产品条款与正式报价为准。</text>
     </view>
   </block>
 </view>

@@ -200,4 +200,9 @@
       </view>
     </view>
   </block>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer-block">
+    <text class="disclaimer-block__text">免责声明：本页保障责任、费率测算、利益演示与公司评级均为平台整理或按示例参数测算，仅供参考，不构成投保建议、收益承诺或承保承诺；实际保障范围与给付以保险合同及条款为准。</text>
+  </view>
 </view>

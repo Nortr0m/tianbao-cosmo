@@ -152,6 +152,11 @@
         </div>
       </el-card>
     </template>
+
+    <p class="disclaimer-note">
+      免责声明：对比结果基于平台收录的产品信息整理，可能与保险公司最新条款不一致，
+      仅供参考，不构成投保建议；投保前请以各公司产品条款、费率表及正式报价为准。
+    </p>
   </div>
 </template>
 
@@ -449,5 +454,16 @@ function removeProduct(productId: number, productType: number) {
 .empty-compare p {
   margin: 0 0 16px;
   font-size: 14px;
+}
+
+.disclaimer-note {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #909399;
+  background: #f7f8fa;
+  border-radius: 6px;
 }
 </style>

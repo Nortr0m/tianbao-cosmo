@@ -21,17 +21,24 @@
     </el-empty>
 
     <!-- 详情内容 - 使用异步组件懒加载不同类型的详情页 -->
-    <Suspense v-else>
-      <template #default>
-        <component :is="detailComponent" :product-id="productId" />
-      </template>
-      <template #fallback>
-        <div class="detail-loading">
-          <el-icon class="is-loading"><Loading /></el-icon>
-          <span>加载中...</span>
-        </div>
-      </template>
-    </Suspense>
+    <div v-else>
+      <Suspense>
+        <template #default>
+          <component :is="detailComponent" :product-id="productId" />
+        </template>
+        <template #fallback>
+          <div class="detail-loading">
+            <el-icon class="is-loading"><Loading /></el-icon>
+            <span>加载中...</span>
+          </div>
+        </template>
+      </Suspense>
+
+      <p class="disclaimer-note">
+        免责声明：本页展示的保障责任、费率、现金价值与利益演示，均为平台整理或按示例参数测算，
+        仅供参考，不构成投保建议、收益承诺或承保承诺；实际保障范围、费率与给付以保险合同及条款为准。
+      </p>
+    </div>
   </div>
 </template>
 
@@ -145,5 +152,16 @@ watch(
 .detail-loading .el-icon {
   font-size: 24px;
   color: #409eff;
+}
+
+.disclaimer-note {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #909399;
+  background: #f7f8fa;
+  border-radius: 6px;
 }
 </style>

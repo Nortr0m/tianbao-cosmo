@@ -186,6 +186,11 @@
       </div>
     </section>
 
+    <p class="disclaimer-note">
+      免责声明：本平台展示的产品信息、保费测算与利益演示仅供参考，不构成投保建议或收益承诺；
+      实际保障责任、费率、现金价值与给付以保险合同及条款为准。
+    </p>
+
     <!-- Compare Floating Bar -->
     <div v-if="compareStore.selectedProductIds.length > 0" class="compare-floating-bar">
       <span>已选择 {{ compareStore.selectedProductIds.length }} 款产品</span>
@@ -967,5 +972,16 @@ function scrollToFeatures() {
   .section-title {
     font-size: 22px;
   }
+}
+
+.disclaimer-note {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #909399;
+  background: #f7f8fa;
+  border-radius: 6px;
 }
 </style>
