@@ -142,7 +142,6 @@ async function handleVoidFishing() {
         suitableFor: briefData?.suitableFor || (product as any).suitableFor || '',
         productTags: briefData?.productTags || (product as any).productTags || [],
         coverageSummary: briefData?.coverageSummary || '',
-        recommendationScore: briefData?.recommendationScore || 0,
         briefStatus: briefData?.briefStatus || 0
       }
     }

@@ -67,9 +67,9 @@ public class ProductBriefVO implements Serializable {
     /** 保障摘要 */
     private String coverageSummary;
 
-    /** 推荐指数（1-5） */
+    /** 推荐指数（1-5，已停止生成，恒为 null） */
     private Integer recommendationScore;
 
-    /** 简介状态（0-未生成，1-AI生成，2-审核通过，3-人工编辑） */
+    /** 简介状态（0-未生成，1-系统模板生成，2-审核通过，3-人工编辑） */
     private Integer briefStatus;
 }

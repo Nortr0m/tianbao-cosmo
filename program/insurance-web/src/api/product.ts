@@ -332,9 +332,9 @@ export interface ProductBrief {
   productTags?: string[]
   /** 保障摘要 */
   coverageSummary?: string
-  /** 推荐指数 1-5 */
+  /** 推荐指数 1-5（后端已停止生成，恒为 null，不要再用于展示） */
   recommendationScore?: number
-  /** 简介状态 0未生成 1AI生成 2审核通过 3人工编辑 */
+  /** 简介状态 0未生成 1系统模板生成 2审核通过 3人工编辑 */
   briefStatus?: number
 }
 

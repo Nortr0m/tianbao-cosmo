@@ -95,10 +95,11 @@ public class ProductBriefGeneratorServiceImpl implements ProductBriefGeneratorSe
         // 生成产品标签
         vo.setProductTags(generateTags(product));
 
-        // 计算推荐指数
-        vo.setRecommendationScore(calculateScore(product, vo));
+        // 不生成推荐指数：原实现只是「亮点条数/投保年龄跨度」两条 if 规则拼分，
+        // 不具备专业评级含义，展示为「推荐指数」会误导用户。保留字段仅为兼容旧接口，恒为 null。
+        vo.setRecommendationScore(null);
 
-        vo.setBriefStatus(1); // AI生成
+        vo.setBriefStatus(1); // 系统模板生成（字符串模板拼接，非 AI 模型生成）
 
         return vo;
     }
@@ -128,7 +129,7 @@ public class ProductBriefGeneratorServiceImpl implements ProductBriefGeneratorSe
                 log.warn("产品简介JSON序列化失败: productId={}", productId, e);
             }
 
-            update.setRecommendationScore(vo.getRecommendationScore());
+            // 不写入推荐指数（原规则拼装的分数已下线，见 generateProductBrief 中的说明）
             productBaseMapper.updateById(update);
             return true;
         } catch (Exception e) {
@@ -332,26 +333,6 @@ public class ProductBriefGeneratorServiceImpl implements ProductBriefGeneratorSe
         }
 
         return tags;
-    }
-
-    /**
-     * 计算推荐指数
-     */
-    private int calculateScore(ProductBase product, ProductBriefVO vo) {
-        int score = 3; // 基础分
-
-        // 亮点数量加分
-        if (vo.getProductHighlights() != null && vo.getProductHighlights().size() >= 4) {
-            score += 1;
-        }
-
-        // 投保年龄范围广加分
-        if (product.getMaxAge() != null && product.getMinAge() != null
-                && product.getMaxAge() - product.getMinAge() >= 50) {
-            score += 1;
-        }
-
-        return Math.min(score, 5);
     }
 
     /**

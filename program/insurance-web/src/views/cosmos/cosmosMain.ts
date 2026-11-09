@@ -12,7 +12,7 @@ const RELATION_CONFIG = {
   4: { color: '#10b981', name: '参股投资', lineStyle: 'dotted', width: 0.6 }        // 绿色细虚线
 }
 
-export function initCosmosScene(companiesData: any[], relationsData: any[], onNavigate?: (path: string) => void, onProductClick?: (companyId: number, productName: string) => void, onCompanyClick?: (companyId: number, companyData: any) => void, onVoidFishing?: () => Promise<{ productName: string; companyName: string; companyNature: string; productType: string; productTypeColor: string; productBrief?: string; productHighlights?: string[]; suitableFor?: string; productId?: number; productTags?: string[]; coverageSummary?: string; recommendationScore?: number; briefStatus?: number } | null>) {
+export function initCosmosScene(companiesData: any[], relationsData: any[], onNavigate?: (path: string) => void, onProductClick?: (companyId: number, productName: string) => void, onCompanyClick?: (companyId: number, companyData: any) => void, onVoidFishing?: () => Promise<{ productName: string; companyName: string; companyNature: string; productType: string; productTypeColor: string; productBrief?: string; productHighlights?: string[]; suitableFor?: string; productId?: number; productTags?: string[]; coverageSummary?: string; briefStatus?: number } | null>) {
   const COMPANIES = companiesData
   const GROUP_RELATIONS = relationsData
 
@@ -1433,12 +1433,6 @@ renderer.domElement.addEventListener('click', (e) => {
           ? productData.productHighlights.slice(0, 4).map(h => `<div class="void-highlight-item"><span class="highlight-dot">✦</span>${h}</div>`).join('')
           : '';
 
-        // 推荐星级
-        const score = productData.recommendationScore || 0
-        const starsHtml = score > 0
-          ? `<div class="void-score">${'★'.repeat(score)}${'☆'.repeat(5 - score)}<span class="score-text">推荐指数</span></div>`
-          : ''
-
         // 产品标签
         const tagsHtml = productData.productTags && productData.productTags.length > 0
           ? `<div class="void-tags">${productData.productTags.slice(0, 4).map(t => `<span class="void-tag">${t}</span>`).join('')}</div>`
@@ -1449,9 +1443,9 @@ renderer.domElement.addEventListener('click', (e) => {
           ? `<div class="void-coverage"><span class="coverage-icon">🛡</span><span>${productData.coverageSummary}</span></div>`
           : ''
 
-        // AI生成标识
+        // 简介来源标识（后端为字符串模板拼接，不是 AI 模型生成）
         const aiBadgeHtml = productData.briefStatus === 1
-          ? `<div class="void-ai-badge">⚡ AI智能生成</div>`
+          ? `<div class="void-ai-badge">系统模板生成</div>`
           : ''
 
         // 兜底：无任何简介内容时
@@ -1471,7 +1465,6 @@ renderer.domElement.addEventListener('click', (e) => {
               ${productData.companyName} · ${productData.companyNature} · 
               <span style="color:${productData.productTypeColor};border:1px solid ${productData.productTypeColor}66;border-radius:4px;padding:0 4px;font-size:10px">${productData.productType}</span>
             </div>
-            ${starsHtml}
             ${tagsHtml}
           </div>
           ${fallbackHtml}
