@@ -67,7 +67,7 @@
           <el-descriptions-item label="职业类别">{{ detail.occupationClass }}</el-descriptions-item>
           <el-descriptions-item label="缴费期限">{{ parsedPaymentPeriods.join('、') }}年</el-descriptions-item>
           <el-descriptions-item label="缴费方式">{{ parsedPaymentFrequencies.length ? parsedPaymentFrequencies.map(f => f.label).join('、') : '年缴' }}</el-descriptions-item>
-          <el-descriptions-item label="等待期">{{ detail?.terms?.waitingPeriod || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="等待期">{{ detail?.terms?.waitingPeriod || '未披露' }}</el-descriptions-item>
           <el-descriptions-item label="保险期间" v-if="detail?.terms?.insurancePeriod">{{ detail.terms.insurancePeriod }}</el-descriptions-item>
           <el-descriptions-item label="犹豫期" v-if="detail?.terms?.hesitationPeriod">{{ detail.terms.hesitationPeriod }}</el-descriptions-item>
           <el-descriptions-item label="销售地区" v-if="detail?.terms?.saleRegion">{{ detail.terms.saleRegion }}</el-descriptions-item>
@@ -82,15 +82,15 @@
             <template v-if="detail.subProductData.waitingPeriod">
               {{ detail.subProductData.waitingPeriod }}天
             </template>
-            <template v-else>{{ detail?.terms?.waitingPeriod || '-' }}</template>
+            <template v-else>{{ detail?.terms?.waitingPeriod || '未披露' }}</template>
           </el-descriptions-item>
-          <el-descriptions-item label="犹豫期">{{ detail?.terms?.hesitationPeriod || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="犹豫期">{{ detail?.terms?.hesitationPeriod || '未披露' }}</el-descriptions-item>
           <el-descriptions-item label="保险期间">{{ detail?.terms?.insurancePeriod || '终身' }}</el-descriptions-item>
           <el-descriptions-item label="法定重疾覆盖">
             <span class="stat-highlight">28种全覆盖</span>
           </el-descriptions-item>
           <el-descriptions-item label="疾病总数量">
-            <span class="stat-highlight">{{ totalDiseaseCount }}种</span>
+            <span class="stat-highlight">{{ totalDiseaseCount === null ? '未披露' : `${totalDiseaseCount}种` }}</span>
           </el-descriptions-item>
           <el-descriptions-item label="高发疾病覆盖">
             <span class="stat-highlight">{{ highRiskDiseaseCount }}种</span>
@@ -104,7 +104,7 @@
               <div class="stat-card stat-critical tb-immortal-card">
                 <div class="stat-icon">重</div>
                 <div class="stat-label">重大疾病</div>
-                <div class="stat-value">{{ detail.subProductData.criticalCount || '-' }}<span class="stat-unit">种</span></div>
+                <div class="stat-value">{{ detail.subProductData.criticalCount ?? '未披露' }}<span v-if="detail.subProductData.criticalCount != null" class="stat-unit">种</span></div>
                 <div class="stat-detail" v-if="detail.subProductData.criticalRatio">赔付{{ detail.subProductData.criticalRatio }}%</div>
                 <div class="stat-detail" v-if="detail.subProductData.criticalPayTimes">最多{{ detail.subProductData.criticalPayTimes }}次</div>
                 <div class="stat-badge stat-badge-gold" v-if="statutoryCriticalCount > 0">
@@ -116,7 +116,7 @@
               <div class="stat-card stat-medium tb-immortal-card">
                 <div class="stat-icon">中</div>
                 <div class="stat-label">中症疾病</div>
-                <div class="stat-value">{{ detail.subProductData.mediumCount || '-' }}<span class="stat-unit">种</span></div>
+                <div class="stat-value">{{ detail.subProductData.mediumCount ?? '未披露' }}<span v-if="detail.subProductData.mediumCount != null" class="stat-unit">种</span></div>
                 <div class="stat-detail" v-if="detail.subProductData.mediumRatio">赔付{{ detail.subProductData.mediumRatio }}%</div>
                 <div class="stat-detail" v-if="detail.subProductData.mediumPayTimes">最多{{ detail.subProductData.mediumPayTimes }}次</div>
                 <div class="stat-badge stat-badge-orange">
@@ -128,7 +128,7 @@
               <div class="stat-card stat-light tb-immortal-card">
                 <div class="stat-icon">轻</div>
                 <div class="stat-label">轻症疾病</div>
-                <div class="stat-value">{{ detail.subProductData.lightCount || '-' }}<span class="stat-unit">种</span></div>
+                <div class="stat-value">{{ detail.subProductData.lightCount ?? '未披露' }}<span v-if="detail.subProductData.lightCount != null" class="stat-unit">种</span></div>
                 <div class="stat-detail" v-if="detail.subProductData.lightRatio">赔付{{ detail.subProductData.lightRatio }}%</div>
                 <div class="stat-detail" v-if="detail.subProductData.lightPayTimes">最多{{ detail.subProductData.lightPayTimes }}次</div>
                 <div class="stat-badge stat-badge-cyan" v-if="statutoryLightCount > 0">
@@ -415,15 +415,18 @@ const parsedPaymentFrequencies = computed(() => {
   return freqs
 })
 
-// 疾病统计
-const totalDiseaseCount = computed(() => {
+// 疾病统计：三个分项都未披露时返回 null，前端显示「未披露」，不用 0 冒充
+const totalDiseaseCount = computed<number | null>(() => {
   const d = detail.value
-  if (!d?.diseases?.length) {
-    return (d?.subProductData?.criticalCount || 0) +
-      (d?.subProductData?.mediumCount || 0) +
-      (d?.subProductData?.lightCount || 0)
+  if (d?.diseases?.length) {
+    return d.diseases.length
   }
-  return d.diseases.length
+  const sub = d?.subProductData
+  if (!sub) return null
+  const counts = [sub.criticalCount, sub.mediumCount, sub.lightCount].filter(
+    (v): v is number => typeof v === 'number'
+  )
+  return counts.length ? counts.reduce((sum, v) => sum + v, 0) : null
 })
 
 const statutoryCriticalCount = computed(() => {
