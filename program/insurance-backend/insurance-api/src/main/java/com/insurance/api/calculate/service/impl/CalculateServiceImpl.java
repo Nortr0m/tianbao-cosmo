@@ -207,23 +207,24 @@ public class CalculateServiceImpl implements CalculateService {
 
                 comp.setSelectedOption(selectedOption);
 
-                // 解析保费系数JSON
-                BigDecimal coeff = getCoefficientForOption(pr.getPremiumCoefficient(), selectedOption);
-                if (coeff != null && coeff.compareTo(BigDecimal.ZERO) > 0) {
-                    comp.setCoefficient(coeff);
-                    // 计算附加保费（相对于基础保费的比例）
-                    BigDecimal addPremium = baseAnnualPremium.multiply(coeff.subtract(BigDecimal.ONE))
-                        .setScale(2, RoundingMode.HALF_UP);
-                    comp.setAdditionalPremium(addPremium);
-
-                    if (!isBase) {
-                        // 可选责任：仅当用户选中时才叠加系数
-                        if (isOptionSelected(item.getItemCode(), userValue, pr.getDefaultOption())) {
-                            totalCoefficient = totalCoefficient.add(coeff.subtract(BigDecimal.ONE));
-                            components.add(comp);
-                        }
-                    } else {
-                        // 必选责任：系数已包含在基础保费中，仅记录明细
+                if (isBase) {
+                    // 必选责任已包含在 premium_per_k × 保额 的基础保费中，
+                    // 所选档位（如保额、中症/轻症额度）不应再作为保费系数二次叠加。
+                    // 这里固定为 1.0、附加保费为 0，仅用于展示责任明细。
+                    comp.setCoefficient(BigDecimal.ONE);
+                    comp.setAdditionalPremium(BigDecimal.ZERO);
+                    components.add(comp);
+                } else {
+                    // 可选责任：仅当用户显式选择时才叠加系数；未选择时按不投保处理，
+                    // 不能因为配置了 default_option 就在用户未勾选的情况下计费。
+                    BigDecimal coeff = getCoefficientForOption(pr.getPremiumCoefficient(), selectedOption);
+                    if (coeff != null && coeff.compareTo(BigDecimal.ZERO) > 0
+                            && isOptionSelected(item.getItemCode(), userValue)) {
+                        comp.setCoefficient(coeff);
+                        // 计算附加保费（相对于基础保费的比例）
+                        comp.setAdditionalPremium(baseAnnualPremium.multiply(coeff.subtract(BigDecimal.ONE))
+                            .setScale(2, RoundingMode.HALF_UP));
+                        totalCoefficient = totalCoefficient.add(coeff.subtract(BigDecimal.ONE));
                         components.add(comp);
                     }
                 }
@@ -290,20 +291,21 @@ public class CalculateServiceImpl implements CalculateService {
     }
 
     /**
-     * 判断选项是否被选中
+     * 判断可选责任是否被用户显式选中
+     * 只有用户主动传入选择时才计费；未传入时视为不投保，
+     * 不能拿 default_option 当成"已购买"，否则会在用户不知情的情况下加价。
      */
-    private boolean isOptionSelected(String itemCode, Object userValue, String defaultOption) {
-        if (userValue != null) {
-            // boolean类型的开关型
-            if (userValue instanceof Boolean) {
-                return (Boolean) userValue;
-            }
-            // 字符串/数字类型的选项
-            String strValue = String.valueOf(userValue);
-            return !strValue.isEmpty() && !"0".equals(strValue) && !"false".equalsIgnoreCase(strValue);
+    private boolean isOptionSelected(String itemCode, Object userValue) {
+        if (userValue == null) {
+            return false;
         }
-        // 默认选项
-        return defaultOption != null && !defaultOption.isEmpty() && !"0".equals(defaultOption);
+        // boolean类型的开关型
+        if (userValue instanceof Boolean) {
+            return (Boolean) userValue;
+        }
+        // 字符串/数字类型的选项
+        String strValue = String.valueOf(userValue);
+        return !strValue.isEmpty() && !"0".equals(strValue) && !"false".equalsIgnoreCase(strValue);
     }
 
     @Override
