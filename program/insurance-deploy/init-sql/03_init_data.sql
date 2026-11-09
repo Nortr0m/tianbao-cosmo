@@ -85,7 +85,7 @@ INSERT INTO `critical_illness_product` (`product_id`, `waiting_period`, `waiting
 -- 8. 初始化增额终身寿险子类 (whole_life_product)
 -- ============================================================
 INSERT INTO `whole_life_product` (`product_id`, `reduction_rule_type`, `reduction_start_year`, `reduction_times_limit`, `max_add_age`, `add_premium_rule`, `add_times_limit`, `add_ratio_limit`, `loan_ratio`, `loan_rate`, `increase_rate`, `increase_end_age`, `support_age_list`, `created_by`) VALUES
-(3, 1, 5, 1, 70, 1, 5, 20, 80.00, 5.50, 3.50, 105, '[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]', 1);
+(3, 1, 5, 1, 70, 1, 5, 20, NULL, NULL, NULL, 105, '[18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]', 1);
 
 -- ============================================================
 -- 9. 初始化年金险子类 (annuity_product)

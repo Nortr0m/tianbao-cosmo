@@ -6,6 +6,15 @@
 
 USE `tianbao_insurance`;
 
+-- 【数据口径】本文件按产品文档批量导入。product_base 的名称/公司/年龄/缴费期来自文档；
+-- whole_life_product 的 loan_ratio / loan_rate / increase_rate 未逐款核实条款，
+-- 统一写 NULL（前端按"未披露"呈现），不再使用 80.00/5.00/3.00 这类一刀切占位值，
+-- 避免对 76 款增额寿（含分红型）统一承诺固定递增率与贷款利率。
+ALTER TABLE `whole_life_product`
+    MODIFY COLUMN `loan_ratio` DECIMAL(5, 2) NULL COMMENT '保单贷款比例(%)，NULL=条款未核实/未披露',
+    MODIFY COLUMN `loan_rate` DECIMAL(5, 2) NULL COMMENT '保单贷款利率(%)，NULL=条款未核实/未披露',
+    MODIFY COLUMN `increase_rate` DECIMAL(5, 2) NULL COMMENT '保额递增比例(%)，NULL=条款未核实/未披露（分红型不得填固定值）';
+
 -- 清空现有产品数据
 DELETE FROM `product_base`;
 DELETE FROM `whole_life_product`;
@@ -25,7 +34,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    1, 1, 70, 1, 80.00, 5.00, 3.00,
+    1, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -42,7 +51,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    2, 1, 70, 1, 80.00, 5.00, 3.00,
+    2, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -59,7 +68,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    3, 1, 70, 1, 80.00, 5.00, 3.00,
+    3, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -76,7 +85,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    4, 1, 70, 1, 80.00, 5.00, 3.00,
+    4, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -93,7 +102,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    5, 1, 70, 1, 80.00, 5.00, 3.00,
+    5, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -110,7 +119,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    6, 1, 70, 1, 80.00, 5.00, 3.00,
+    6, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -127,7 +136,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    7, 1, 70, 1, 80.00, 5.00, 3.00,
+    7, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -144,7 +153,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    8, 1, 70, 1, 80.00, 5.00, 3.00,
+    8, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -161,7 +170,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    9, 1, 70, 1, 80.00, 5.00, 3.00,
+    9, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -178,7 +187,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    10, 1, 70, 1, 80.00, 5.00, 3.00,
+    10, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -195,7 +204,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    11, 1, 70, 1, 80.00, 5.00, 3.00,
+    11, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -212,7 +221,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    12, 1, 70, 1, 80.00, 5.00, 3.00,
+    12, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -229,7 +238,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    13, 1, 70, 1, 80.00, 5.00, 3.00,
+    13, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -246,7 +255,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    14, 1, 70, 1, 80.00, 5.00, 3.00,
+    14, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -263,7 +272,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    15, 1, 70, 1, 80.00, 5.00, 3.00,
+    15, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -280,7 +289,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    16, 1, 70, 1, 80.00, 5.00, 3.00,
+    16, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -297,7 +306,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    17, 1, 70, 1, 80.00, 5.00, 3.00,
+    17, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -314,7 +323,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    18, 1, 70, 1, 80.00, 5.00, 3.00,
+    18, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -331,7 +340,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    19, 1, 70, 1, 80.00, 5.00, 3.00,
+    19, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -348,7 +357,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    20, 1, 70, 1, 80.00, 5.00, 3.00,
+    20, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -365,7 +374,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    21, 1, 70, 1, 80.00, 5.00, 3.00,
+    21, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -382,7 +391,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    22, 1, 70, 1, 80.00, 5.00, 3.00,
+    22, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -399,7 +408,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    23, 1, 70, 1, 80.00, 5.00, 3.00,
+    23, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -416,7 +425,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    24, 1, 70, 1, 80.00, 5.00, 3.00,
+    24, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -433,7 +442,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    25, 1, 70, 1, 80.00, 5.00, 3.00,
+    25, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -450,7 +459,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    26, 1, 70, 1, 80.00, 5.00, 3.00,
+    26, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -467,7 +476,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    27, 1, 70, 1, 80.00, 5.00, 3.00,
+    27, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -484,7 +493,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    28, 1, 70, 1, 80.00, 5.00, 3.00,
+    28, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -501,7 +510,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    29, 1, 70, 1, 80.00, 5.00, 3.00,
+    29, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -518,7 +527,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    30, 1, 70, 1, 80.00, 5.00, 3.00,
+    30, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -535,7 +544,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    31, 1, 70, 1, 80.00, 5.00, 3.00,
+    31, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -552,7 +561,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    32, 1, 70, 1, 80.00, 5.00, 3.00,
+    32, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -569,7 +578,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    33, 1, 70, 1, 80.00, 5.00, 3.00,
+    33, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -586,7 +595,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    34, 1, 70, 1, 80.00, 5.00, 3.00,
+    34, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -603,7 +612,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    35, 1, 70, 1, 80.00, 5.00, 3.00,
+    35, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -620,7 +629,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    36, 1, 70, 1, 80.00, 5.00, 3.00,
+    36, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -637,7 +646,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    37, 1, 70, 1, 80.00, 5.00, 3.00,
+    37, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -654,7 +663,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    38, 1, 70, 1, 80.00, 5.00, 3.00,
+    38, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -671,7 +680,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    39, 1, 70, 1, 80.00, 5.00, 3.00,
+    39, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -688,7 +697,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    40, 1, 70, 1, 80.00, 5.00, 3.00,
+    40, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -705,7 +714,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    41, 1, 70, 1, 80.00, 5.00, 3.00,
+    41, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -722,7 +731,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    42, 1, 70, 1, 80.00, 5.00, 3.00,
+    42, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -739,7 +748,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    43, 1, 70, 1, 80.00, 5.00, 3.00,
+    43, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -756,7 +765,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    44, 1, 70, 1, 80.00, 5.00, 3.00,
+    44, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -773,7 +782,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    45, 1, 70, 1, 80.00, 5.00, 3.00,
+    45, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -790,7 +799,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    46, 1, 70, 1, 80.00, 5.00, 3.00,
+    46, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -807,7 +816,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    47, 1, 70, 1, 80.00, 5.00, 3.00,
+    47, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -824,7 +833,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    48, 1, 70, 1, 80.00, 5.00, 3.00,
+    48, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -841,7 +850,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    49, 1, 70, 1, 80.00, 5.00, 3.00,
+    49, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -858,7 +867,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    50, 1, 70, 1, 80.00, 5.00, 3.00,
+    50, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -875,7 +884,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    51, 1, 70, 1, 80.00, 5.00, 3.00,
+    51, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -892,7 +901,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    52, 1, 70, 1, 80.00, 5.00, 3.00,
+    52, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -909,7 +918,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    53, 1, 70, 1, 80.00, 5.00, 3.00,
+    53, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -926,7 +935,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    54, 1, 70, 1, 80.00, 5.00, 3.00,
+    54, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -943,7 +952,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    55, 1, 70, 1, 80.00, 5.00, 3.00,
+    55, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -960,7 +969,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    56, 1, 70, 1, 80.00, 5.00, 3.00,
+    56, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -977,7 +986,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    57, 1, 70, 1, 80.00, 5.00, 3.00,
+    57, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -994,7 +1003,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    58, 1, 70, 1, 80.00, 5.00, 3.00,
+    58, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1011,7 +1020,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    59, 1, 70, 1, 80.00, 5.00, 3.00,
+    59, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1028,7 +1037,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    60, 1, 70, 1, 80.00, 5.00, 3.00,
+    60, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1045,7 +1054,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    61, 1, 70, 1, 80.00, 5.00, 3.00,
+    61, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1062,7 +1071,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    62, 1, 70, 1, 80.00, 5.00, 3.00,
+    62, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1079,7 +1088,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    63, 1, 70, 1, 80.00, 5.00, 3.00,
+    63, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1096,7 +1105,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    64, 1, 70, 1, 80.00, 5.00, 3.00,
+    64, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1113,7 +1122,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    65, 1, 70, 1, 80.00, 5.00, 3.00,
+    65, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1130,7 +1139,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    66, 1, 70, 1, 80.00, 5.00, 3.00,
+    66, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1147,7 +1156,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    67, 1, 70, 1, 80.00, 5.00, 3.00,
+    67, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1164,7 +1173,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    68, 1, 70, 1, 80.00, 5.00, 3.00,
+    68, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1181,7 +1190,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    69, 1, 70, 1, 80.00, 5.00, 3.00,
+    69, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1198,7 +1207,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    70, 1, 70, 1, 80.00, 5.00, 3.00,
+    70, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1215,7 +1224,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    71, 1, 70, 1, 80.00, 5.00, 3.00,
+    71, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1232,7 +1241,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    72, 1, 70, 1, 80.00, 5.00, 3.00,
+    72, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1249,7 +1258,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    73, 1, 70, 1, 80.00, 5.00, 3.00,
+    73, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1266,7 +1275,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    74, 1, 70, 1, 80.00, 5.00, 3.00,
+    74, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1283,7 +1292,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    75, 1, 70, 1, 80.00, 5.00, 3.00,
+    75, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
@@ -1300,7 +1309,7 @@ INSERT INTO `whole_life_product` (
     `product_id`, `reduction_rule_type`, `max_add_age`, `add_premium_rule`,
     `loan_ratio`, `loan_rate`, `increase_rate`, `support_age_list`, `created_by`
 ) VALUES (
-    76, 1, 70, 1, 80.00, 5.00, 3.00,
+    76, 1, 70, 1, NULL, NULL, NULL,
     '[18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]', 1
 );
 
