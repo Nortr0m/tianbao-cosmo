@@ -264,14 +264,14 @@
             <h3 class="section-title">偿付能力说明</h3>
             <div class="solvency-note">
               <p v-if="companyData?.solvencyRatio">
-                该公司最新披露的综合偿付能力充足率为
+                该公司的综合偿付能力充足率记录值为
                 <strong :class="solvencyLevel.class">{{ companyData.solvencyRatio }}%</strong>，
-                {{ solvencyLevel.text }}。
+                {{ solvencyLevel.text }}<span class="note-text">（未标注报告期与来源，可能滞后）</span>。
               </p>
-              <p v-else>暂无偿付能力数据。</p>
+              <p v-else>暂未获取该公司偿付能力数据。</p>
               <p class="note-text">
                 注：根据监管要求，保险公司核心偿付能力充足率不低于50%，综合偿付能力充足率不低于100%。
-                数据来源于保险公司公开披露的偿付能力报告。
+                偿付能力与信用评级均以监管机构及公司最新披露为准；本平台数值可能滞后或缺失，空值不代表 0。
               </p>
             </div>
           </div>
@@ -285,7 +285,7 @@
               </div>
               <div class="qual-item" v-if="companyData?.creditRating">
                 <el-icon class="qual-icon"><Check /></el-icon>
-                <span>信用评级：{{ companyData.creditRating }}</span>
+                <span>信用评级：{{ companyData.creditRating }}（评级括号内为报告期）</span>
               </div>
               <div class="qual-item" v-if="companyData?.cooperationStatus === 1">
                 <el-icon class="qual-icon"><Check /></el-icon>
