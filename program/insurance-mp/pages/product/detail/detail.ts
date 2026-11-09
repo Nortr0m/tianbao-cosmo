@@ -1,4 +1,4 @@
-import { ProductDetail, Responsibility, BenefitDemo, CompanyInfo } from '../../../api/product';
+import { ProductDetail, BenefitDemo } from '../../../api/product';
 import { getProductDetail } from '../../../api/product';
 import { getStorage, setStorage } from '../../../utils/storage';
 import { formatAmountWithComma } from '../../../utils/format';
@@ -12,6 +12,7 @@ Page({
     product: null as ProductDetail | null,
     activeTab: 'responsibility' as DetailTab,
     loading: true,
+    error: '',
     isInCompare: false,
     formattedPrice: '',
     formattedCoverage: '',
@@ -46,17 +47,18 @@ Page({
 
   // 加载产品详情
   async loadProductDetail(id: string) {
-    this.setData({ loading: true });
+    this.setData({ loading: true, error: '' });
 
     try {
-      const product = await getProductDetail(id).catch(() => this.getMockProductDetail(id));
+      const product = await getProductDetail(id);
 
       this.setData({
         product,
         loading: false,
         formattedPrice: formatAmountWithComma(product.price),
         formattedCoverage: formatAmountWithComma(product.coverage, 0),
-        benefitData: product.benefitDemo || this.getMockBenefitData(),
+        // 没有利益演示数据时如实显示"暂无"，不使用虚构演示表
+        benefitData: product.benefitDemo || [],
       });
 
       // 设置导航栏标题
@@ -65,8 +67,16 @@ Page({
       });
     } catch (error) {
       console.error('加载产品详情失败:', error);
-      this.setData({ loading: false });
+      this.setData({
+        loading: false,
+        error: '产品详情加载失败，请检查网络后重试',
+      });
     }
+  },
+
+  // 重新加载
+  onRetry() {
+    this.loadProductDetail(this.data.productId);
   },
 
   // 检查对比状态
@@ -133,110 +143,6 @@ Page({
     wx.navigateTo({
       url: `/pages/card/generate/generate?productId=${productId}`,
     });
-  },
-
-  // 模拟产品详情数据
-  getMockProductDetail(id: string): ProductDetail {
-    const responsibilities: Responsibility[] = [
-      {
-        name: '重大疾病保险金',
-        description: '确诊合同约定的重大疾病，给付基本保额',
-        amount: '50万',
-        isMain: true,
-      },
-      {
-        name: '轻症疾病保险金',
-        description: '确诊合同约定的轻症疾病，给付基本保额的30%',
-        amount: '15万',
-        isMain: false,
-      },
-      {
-        name: '中症疾病保险金',
-        description: '确诊合同约定的中症疾病，给付基本保额的60%',
-        amount: '30万',
-        isMain: false,
-      },
-      {
-        name: '身故保险金',
-        description: '被保险人身故，给付基本保额与现金价值较大者',
-        amount: '50万',
-        isMain: false,
-      },
-      {
-        name: '豁免保险费',
-        description: '确诊轻症/中症/重疾后，豁免后续保费',
-        amount: '豁免',
-        isMain: false,
-      },
-    ];
-
-    const companyInfo: CompanyInfo = {
-      id: '1',
-      name: '中国平安人寿保险股份有限公司',
-      logo: '',
-      establishDate: '2002年',
-      registeredCapital: '338亿元',
-      riskRating: 'A',
-      satisfaction: '95%',
-      complaintRate: '0.02%',
-      introduction: '中国平安人寿保险股份有限公司成立于2002年，是中国平安保险（集团）股份有限公司旗下的重要成员。公司服务网络遍布全国，向客户提供全周期人身保险产品和服务。',
-    };
-
-    return {
-      id,
-      name: '平安福2024',
-      companyId: '1',
-      companyName: '中国平安',
-      companyLogo: '',
-      type: 'critical_illness',
-      typeName: '重疾险',
-      tags: ['多次赔付', '终身保障', '品牌优选'],
-      price: 1250000,
-      priceUnit: '年',
-      coverage: 50000000,
-      coverageUnit: '元',
-      summary: '涵盖180种疾病，多次赔付，终身保障',
-      hotScore: 95,
-      isHot: true,
-      isNew: false,
-      createTime: '2024-01-01',
-      description: '平安福2024是一款终身重大疾病保险产品，涵盖180种疾病保障，包括120种重疾、40种轻症、20种中症。支持多次赔付，最高可赔付6次。附加身故保障，保障全面。',
-      features: [
-        '保障180种疾病，覆盖全面',
-        '重疾多次赔付，最高6次',
-        '轻症/中症额外赔付',
-        '确诊豁免后续保费',
-        '终身保障，安心无忧',
-      ],
-      responsibilities,
-      benefitDemo: this.getMockBenefitData(),
-      companyInfo,
-      conditions: [
-        '投保年龄：出生满28天至55周岁',
-        '保险期间：终身',
-        '缴费期间：10年/15年/20年/30年',
-        '等待期：90天',
-      ],
-      exclusions: [
-        '投保人对被保险人的故意杀害、故意伤害',
-        '被保险人故意犯罪或抗拒依法采取的刑事强制措施',
-        '被保险人自本合同成立或复效之日起2年内自杀',
-        '被保险人酒后驾驶、无合法有效驾驶证驾驶',
-        '战争、军事冲突、暴乱或武装叛乱',
-      ],
-    };
-  },
-
-  // 模拟利益演示数据
-  getMockBenefitData(): BenefitDemo[] {
-    return [
-      { year: 1, age: 31, premium: 12500, cashValue: 3200, deathBenefit: 500000, surrenderValue: 3200 },
-      { year: 5, age: 35, premium: 62500, cashValue: 28500, deathBenefit: 500000, surrenderValue: 28500 },
-      { year: 10, age: 40, premium: 125000, cashValue: 78000, deathBenefit: 500000, surrenderValue: 78000 },
-      { year: 20, age: 50, premium: 250000, cashValue: 195000, deathBenefit: 500000, surrenderValue: 195000 },
-      { year: 30, age: 60, premium: 375000, cashValue: 368000, deathBenefit: 500000, surrenderValue: 368000 },
-      { year: 40, age: 70, premium: 500000, cashValue: 520000, deathBenefit: 500000, surrenderValue: 520000 },
-    ];
   },
 
   // 格式化金额

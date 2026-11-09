@@ -16,6 +16,9 @@
     </swiper-item>
   </swiper>
 
+  <!-- 接口失败提示：不展示演示数据 -->
+  <view wx:if="{{error}}" class="load-error-tip">{{error}}</view>
+
   <!-- 险种分类入口 -->
   <view class="section categories-section">
     <van-grid column-num="3" border="{{false}}" gutter="16">
@@ -50,6 +53,7 @@
         product="{{item}}"
       />
     </view>
+    <van-empty wx:if="{{!loading && hotProducts.length === 0}}" description="暂无热门产品" />
   </view>
 
   <!-- 新品推荐 -->
@@ -71,6 +75,7 @@
         product="{{item}}"
       />
     </view>
+    <van-empty wx:if="{{!loading && newProducts.length === 0}}" description="暂无新品" />
   </view>
 
   <!-- 底部安全区域 -->

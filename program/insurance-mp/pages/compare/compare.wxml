@@ -7,8 +7,16 @@
     <van-button type="primary" size="small" round bindtap="onAddMore">去添加产品</van-button>
   </van-empty>
 
+  <!-- 加载失败 -->
+  <van-empty wx:if="{{!loading && error}}" description="{{error}}">
+    <van-button type="primary" size="small" round bindtap="onRetry">重新加载</van-button>
+  </van-empty>
+
+  <!-- 真实数据为空 -->
+  <van-empty wx:if="{{!loading && !empty && !error && products.length === 0}}" description="未获取到可对比的产品数据" />
+
   <!-- 对比内容 -->
-  <block wx:if="{{!loading && !empty}}">
+  <block wx:if="{{!loading && !empty && !error && products.length > 0}}">
     <!-- 产品头部 -->
     <scroll-view scroll-x class="compare-header" show-scrollbar="{{false}}">
       <view class="compare-header__row">

@@ -8,6 +8,7 @@ interface IndexData {
   hotProducts: Product[];
   newProducts: Product[];
   loading: boolean;
+  error: string;
 }
 
 // Banner接口
@@ -34,6 +35,7 @@ Page({
     hotProducts: [] as Product[],
     newProducts: [] as Product[],
     loading: true,
+    error: '',
   } as IndexData,
 
   onLoad() {
@@ -55,10 +57,10 @@ Page({
 
   // 加载数据
   async loadData() {
-    this.setData({ loading: true });
+    this.setData({ loading: true, error: '' });
 
     try {
-      // 模拟Banner数据
+      // Banner与分类为客户端展示配置，不是统计结果
       const banners: Banner[] = [
         {
           id: '1',
@@ -126,11 +128,14 @@ Page({
         },
       ];
 
-      // 获取热门产品
-      const hotProducts = await getHotProducts(4).catch(() => this.getMockProducts().slice(0, 4));
-
-      // 获取新品推荐
-      const newProducts = await getNewProducts(4).catch(() => this.getMockProducts().slice(4, 8));
+      // 热门与新品均取真实接口；接口失败时保持为空，不用演示产品顶替
+      const [hotResult, newResult] = await Promise.allSettled([
+        getHotProducts(4),
+        getNewProducts(4),
+      ]);
+      const hotProducts = hotResult.status === 'fulfilled' ? hotResult.value : [];
+      const newProducts = newResult.status === 'fulfilled' ? newResult.value : [];
+      const failed = hotResult.status === 'rejected' || newResult.status === 'rejected';
 
       this.setData({
         banners,
@@ -138,169 +143,15 @@ Page({
         hotProducts,
         newProducts,
         loading: false,
+        error: failed ? '部分产品加载失败，请下拉刷新重试' : '',
       });
     } catch (error) {
       console.error('加载首页数据失败:', error);
-      this.setData({ loading: false });
+      this.setData({
+        loading: false,
+        error: '首页数据加载失败，请下拉刷新重试',
+      });
     }
-  },
-
-  // 模拟产品数据
-  getMockProducts(): Product[] {
-    return [
-      {
-        id: '1',
-        name: '平安福2024',
-        companyId: '1',
-        companyName: '中国平安',
-        companyLogo: '',
-        type: 'critical_illness',
-        typeName: '重疾险',
-        tags: ['多次赔付', '终身保障'],
-        price: 1250000,
-        priceUnit: '年',
-        coverage: 50000000,
-        coverageUnit: '元',
-        summary: '涵盖180种疾病，多次赔付，终身保障',
-        hotScore: 95,
-        isHot: true,
-        isNew: false,
-        createTime: '2024-01-01',
-      },
-      {
-        id: '2',
-        name: '国寿福盛典版',
-        companyId: '2',
-        companyName: '中国人寿',
-        companyLogo: '',
-        type: 'critical_illness',
-        typeName: '重疾险',
-        tags: ['品牌保障', '返还型'],
-        price: 980000,
-        priceUnit: '年',
-        coverage: 30000000,
-        coverageUnit: '元',
-        summary: '大品牌保障，满期返还保费',
-        hotScore: 88,
-        isHot: true,
-        isNew: false,
-        createTime: '2024-01-01',
-      },
-      {
-        id: '3',
-        name: '增额终身寿A款',
-        companyId: '3',
-        companyName: '太平洋保险',
-        companyLogo: '',
-        type: 'whole_life',
-        typeName: '增额寿',
-        tags: ['3.5%复利', '灵活取现'],
-        price: 1000000,
-        priceUnit: '年',
-        coverage: 100000000,
-        coverageUnit: '元',
-        summary: '3.5%复利递增，灵活减保取现',
-        hotScore: 92,
-        isHot: true,
-        isNew: true,
-        createTime: '2024-03-01',
-      },
-      {
-        id: '4',
-        name: '年金险尊享版',
-        companyId: '4',
-        companyName: '泰康人寿',
-        companyLogo: '',
-        type: 'annuity',
-        typeName: '年金险',
-        tags: ['养老规划', '保证领取'],
-        price: 500000,
-        priceUnit: '年',
-        coverage: 20000000,
-        coverageUnit: '元',
-        summary: '保证领取20年，养老无忧',
-        hotScore: 85,
-        isHot: false,
-        isNew: true,
-        createTime: '2024-02-01',
-      },
-      {
-        id: '5',
-        name: '达尔文8号',
-        companyId: '5',
-        companyName: '信泰人寿',
-        companyLogo: '',
-        type: 'critical_illness',
-        typeName: '重疾险',
-        tags: ['性价比高', '可选责任多'],
-        price: 650000,
-        priceUnit: '年',
-        coverage: 50000000,
-        coverageUnit: '元',
-        summary: '高性价比，可选责任丰富',
-        hotScore: 90,
-        isHot: true,
-        isNew: true,
-        createTime: '2024-03-15',
-      },
-      {
-        id: '6',
-        name: '金玉满堂2.0',
-        companyId: '6',
-        companyName: '弘康人寿',
-        companyLogo: '',
-        type: 'whole_life',
-        typeName: '增额寿',
-        tags: ['高现价', '快速回本'],
-        price: 1000000,
-        priceUnit: '年',
-        coverage: 80000000,
-        coverageUnit: '元',
-        summary: '现金价值高，第5年回本',
-        hotScore: 93,
-        isHot: true,
-        isNew: false,
-        createTime: '2024-01-15',
-      },
-      {
-        id: '7',
-        name: '养多多3号',
-        companyId: '7',
-        companyName: '大家养老',
-        companyLogo: '',
-        type: 'annuity',
-        typeName: '年金险',
-        tags: ['高领取', '对接养老社区'],
-        price: 300000,
-        priceUnit: '年',
-        coverage: 15000000,
-        coverageUnit: '元',
-        summary: '领取金额高，可对接养老社区',
-        hotScore: 87,
-        isHot: false,
-        isNew: true,
-        createTime: '2024-02-20',
-      },
-      {
-        id: '8',
-        name: '超级玛丽9号',
-        companyId: '8',
-        companyName: '君龙人寿',
-        companyLogo: '',
-        type: 'critical_illness',
-        typeName: '重疾险',
-        tags: ['网红产品', '责任全面'],
-        price: 580000,
-        priceUnit: '年',
-        coverage: 50000000,
-        coverageUnit: '元',
-        summary: '网红重疾险，保障责任全面',
-        hotScore: 91,
-        isHot: true,
-        isNew: true,
-        createTime: '2024-03-10',
-      },
-    ];
   },
 
   // Banner点击

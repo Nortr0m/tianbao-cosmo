@@ -2,6 +2,13 @@
   <!-- 加载中 -->
   <van-skeleton wx:if="{{loading}}" title row="6" />
 
+  <!-- 加载失败：如实告知，不用其他产品的数据顶替 -->
+  <view wx:if="{{!loading && error}}" class="detail-error">
+    <van-empty description="{{error}}">
+      <van-button type="primary" size="small" round bindtap="onRetry">重新加载</van-button>
+    </van-empty>
+  </view>
+
   <!-- 产品信息 -->
   <block wx:if="{{!loading && product}}">
     <!-- 产品头部信息 -->
@@ -96,26 +103,30 @@
       <!-- 利益演示 -->
       <van-tab title="利益演示" name="benefit">
         <view class="tab-content">
-          <view class="benefit-table">
-            <view class="benefit-table__header">
-              <text class="benefit-table__cell">保单年度</text>
-              <text class="benefit-table__cell">年龄</text>
-              <text class="benefit-table__cell">累计保费</text>
-              <text class="benefit-table__cell">现金价值</text>
-              <text class="benefit-table__cell">身故保障</text>
+          <!-- 无演示数据时如实显示暂无 -->
+          <van-empty wx:if="{{benefitData.length === 0}}" description="该产品暂未提供利益演示数据" />
+          <block wx:else>
+            <view class="benefit-table">
+              <view class="benefit-table__header">
+                <text class="benefit-table__cell">保单年度</text>
+                <text class="benefit-table__cell">年龄</text>
+                <text class="benefit-table__cell">累计保费</text>
+                <text class="benefit-table__cell">现金价值</text>
+                <text class="benefit-table__cell">身故保障</text>
+              </view>
+              <view wx:for="{{benefitData}}" wx:key="year" class="benefit-table__row">
+                <text class="benefit-table__cell">第{{item.year}}年</text>
+                <text class="benefit-table__cell">{{item.age}}岁</text>
+                <text class="benefit-table__cell">{{formatMoney(item.premium)}}</text>
+                <text class="benefit-table__cell">{{formatMoney(item.cashValue)}}</text>
+                <text class="benefit-table__cell">{{formatMoney(item.deathBenefit)}}</text>
+              </view>
             </view>
-            <view wx:for="{{benefitData}}" wx:key="year" class="benefit-table__row">
-              <text class="benefit-table__cell">第{{item.year}}年</text>
-              <text class="benefit-table__cell">{{item.age}}岁</text>
-              <text class="benefit-table__cell">{{formatMoney(item.premium)}}</text>
-              <text class="benefit-table__cell">{{formatMoney(item.cashValue)}}</text>
-              <text class="benefit-table__cell">{{formatMoney(item.deathBenefit)}}</text>
+            <view class="benefit-notice">
+              <van-icon name="info-o" color="#999" size="24rpx" />
+              <text>以上利益演示基于标准体，实际以保险合同为准</text>
             </view>
-          </view>
-          <view class="benefit-notice">
-            <van-icon name="info-o" color="#999" size="24rpx" />
-            <text>以上利益演示基于标准体，实际以保险合同为准</text>
-          </view>
+          </block>
         </view>
       </van-tab>
 
@@ -137,22 +148,22 @@
                 <text class="company-card__name">{{product.companyInfo.name}}</text>
                 <view class="company-card__rating">
                   <text>风险评级：</text>
-                  <van-tag type="success">{{product.companyInfo.riskRating}}</van-tag>
+                  <van-tag type="success">{{product.companyInfo.riskRating || '未披露'}}</van-tag>
                 </view>
               </view>
             </view>
             <van-divider />
             <view class="company-card__stats">
               <view class="company-stat">
-                <text class="company-stat__value">{{product.companyInfo.registeredCapital}}</text>
+                <text class="company-stat__value">{{product.companyInfo.registeredCapital || '未披露'}}</text>
                 <text class="company-stat__label">注册资本</text>
               </view>
               <view class="company-stat">
-                <text class="company-stat__value">{{product.companyInfo.satisfaction}}</text>
+                <text class="company-stat__value">{{product.companyInfo.satisfaction || '未披露'}}</text>
                 <text class="company-stat__label">客户满意度</text>
               </view>
               <view class="company-stat">
-                <text class="company-stat__value">{{product.companyInfo.complaintRate}}</text>
+                <text class="company-stat__value">{{product.companyInfo.complaintRate || '未披露'}}</text>
                 <text class="company-stat__label">投诉率</text>
               </view>
             </view>
