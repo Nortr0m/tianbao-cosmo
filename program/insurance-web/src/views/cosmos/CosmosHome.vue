@@ -8,6 +8,15 @@
       </div>
     </div>
 
+    <!-- 数据加载失败：如实提示，不做演示数据降级 -->
+    <div
+      v-if="cosmosError"
+      style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0b1020; color: #fff; z-index: 9999"
+    >
+      <p style="margin: 0; font-size: 15px; color: #ffd27a">{{ cosmosError }}</p>
+      <el-button type="primary" @click="reloadCosmos">重新加载</el-button>
+    </div>
+
     <!-- 产品详情弹窗 -->
     <el-dialog
       v-model="productDialogVisible"
@@ -65,7 +74,6 @@ import { getCosmosData, getCompanyDetail, getCompanyShareholders, getCompanyRela
 import { getProductList, getProductBrief } from '@/api/product'
 import type { CompanyCosmos, Company } from '@/api/company'
 import type { Product, ProductBrief } from '@/api/product'
-import { COMPANIES as FALLBACK_COMPANIES } from './cosmosData'
 import ProductDetailWrapper from '@/views/product/ProductDetailWrapper.vue'
 import CompanyDetailPanel from './CompanyDetailPanel.vue'
 import { FullScreen, Close } from '@element-plus/icons-vue'
@@ -75,6 +83,7 @@ import './cosmosStyle.css'
 const router = useRouter()
 const route = useRoute()
 let cleanup: (() => void) | null = null
+const cosmosError = ref('')
 
 // 产品详情弹窗
 const productDialogVisible = ref(false)
@@ -267,8 +276,8 @@ function handleViewProductFromCompany(companyId: number, productName: string) {
   handleProductClick(companyId, productName)
 }
 
-onMounted(async () => {
-  const queryCompanyId = route.query.companyId ? parseInt(route.query.companyId as string) : null
+async function boot(queryCompanyId: number | null) {
+  cosmosError.value = ''
 
   try {
     // 使用聚合接口获取保险宇宙数据（避免N+1查询）
@@ -296,39 +305,21 @@ onMounted(async () => {
       }, 800)
     }
   } catch (err) {
-    console.warn('后端接口不可用，使用演示数据:', err)
-    const fallbackData = FALLBACK_COMPANIES.map((c: any) => ({
-      companyId: c.companyId,
-      name: c.name,
-      fullName: c.name,
-      nature: c.nature,
-      capital: c.capital,
-      products: c.products,
-      shareholders: c.shareholders || [],
-      relations: c.relations || []
-    }))
-    const relations = buildEquityRelations(fallbackData)
-    const mod = await import('./cosmosMain')
-    cleanup = mod.initCosmosScene(
-      fallbackData,
-      relations,
-      (path: string) => { router.push(path) },
-      handleProductClick,
-      handleCompanyClick
-      // 演示数据模式下不使用真实产品简介
-    )
-
-    // 如果有query参数中的companyId，延迟打开公司详情
-    if (queryCompanyId) {
-      setTimeout(() => {
-        const targetCompany = fallbackData.find((c: any) => c.companyId === queryCompanyId)
-        if (targetCompany) {
-          handleCompanyClick(queryCompanyId, targetCompany)
-        }
-      }, 800)
-    }
+    // 接口失败如实提示，不再用演示公司数据冒充真实保司
+    console.error('保险宇宙数据加载失败:', err)
+    cosmosError.value = '保险宇宙数据加载失败，请检查网络或稍后重试'
+    document.getElementById('loading')?.remove()
   }
+}
+
+onMounted(() => {
+  const queryCompanyId = route.query.companyId ? parseInt(route.query.companyId as string) : null
+  boot(queryCompanyId)
 })
+
+function reloadCosmos() {
+  window.location.reload()
+}
 
 onUnmounted(() => {
   cleanup?.()
