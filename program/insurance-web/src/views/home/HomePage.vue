@@ -51,38 +51,18 @@
               <el-icon :size="22"><Collection /></el-icon>
             </div>
             <div class="stat-info">
-              <span class="stat-number">1200+</span>
-              <span class="stat-label">保险产品</span>
+              <span class="stat-number">{{ totalProductCount === null ? '—' : totalProductCount }}</span>
+              <span class="stat-label">在库保险产品</span>
             </div>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
             <div class="stat-icon stat-icon-purple">
-              <el-icon :size="22"><OfficeBuilding /></el-icon>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">60+</span>
-              <span class="stat-label">保险公司</span>
-            </div>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <div class="stat-icon stat-icon-green">
-              <el-icon :size="22"><User /></el-icon>
-            </div>
-            <div class="stat-info">
-              <span class="stat-number">15万+</span>
-              <span class="stat-label">用户信赖</span>
-            </div>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <div class="stat-icon stat-icon-orange">
               <el-icon :size="22"><DataAnalysis /></el-icon>
             </div>
             <div class="stat-info">
-              <span class="stat-number">50万+</span>
-              <span class="stat-label">对比次数</span>
+              <span class="stat-number">{{ productTypeList.length }}</span>
+              <span class="stat-label">险种分类</span>
             </div>
           </div>
         </div>
@@ -117,7 +97,7 @@
             <el-tag v-for="f in type.features" :key="f" size="small" effect="plain">{{ f }}</el-tag>
           </div>
           <div class="type-footer">
-            <span class="type-count">{{ type.count }}款产品</span>
+            <span class="type-count">{{ type.count === null ? '' : `${type.count}款产品` }}</span>
             <el-button type="primary" text>
               查看全部 <el-icon><ArrowRight /></el-icon>
             </el-button>
@@ -221,10 +201,11 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Search, ArrowRight, DataAnalysis, TrendCharts, Picture, FirstAidKit, Money, Calendar, Lock, Star, Collection, OfficeBuilding, User } from '@element-plus/icons-vue'
+import { Search, ArrowRight, DataAnalysis, TrendCharts, Picture, FirstAidKit, Money, Calendar, Lock, Star, Collection } from '@element-plus/icons-vue'
 import { useProduct } from '@/composables/useProduct'
 import { useCompareStore } from '@/stores/compareStore'
 import ProductCard from '@/components/business/ProductCard.vue'
+import { getProductList } from '@/api/product'
 import type { ProductType } from '@/api/product'
 
 const router = useRouter()
@@ -233,8 +214,11 @@ const compareStore = useCompareStore()
 
 const searchKeyword = ref('')
 
+// 产品总数取自真实接口；接口不可用时保持 null，页面显示“—”而不是编造数字
+const totalProductCount = ref<number | null>(null)
+
 const productTypeList = ref<
-  { value: ProductType; label: string; description: string; color: string; icon: unknown; features: string[]; count: number }[]
+  { value: ProductType; label: string; description: string; color: string; icon: unknown; features: string[]; count: number | null }[]
 >([
   {
     value: 'critical_illness',
@@ -243,7 +227,7 @@ const productTypeList = ref<
     color: '#f59e0b',
     icon: FirstAidKit,
     features: ['重疾保障', '中轻症赔付', '多次赔付'],
-    count: 320
+    count: null
   },
   {
     value: 'whole_life',
@@ -252,7 +236,7 @@ const productTypeList = ref<
     color: '#6366f1',
     icon: Money,
     features: ['保额递增', '现金价值', '灵活减保'],
-    count: 280
+    count: null
   },
   {
     value: 'annuity',
@@ -261,14 +245,43 @@ const productTypeList = ref<
     color: '#10b981',
     icon: Calendar,
     features: ['定期领取', '保证领取', '祝寿金'],
-    count: 240
+    count: null
   }
 ])
+
+// 险种名称 → 后端 productType 数值
+const TYPE_CODE_MAP: Record<string, number> = {
+  critical_illness: 1,
+  whole_life: 2,
+  annuity: 3
+}
 
 onMounted(() => {
   fetchHotProducts(8)
   fetchProductTypes()
+  loadRealCounts()
 })
+
+// 拉取真实产品数量；单项失败只隐藏该项数字，不回落成演示值
+async function loadRealCounts() {
+  try {
+    const all = await getProductList({ page: 1, pageSize: 1 })
+    totalProductCount.value = all.total
+  } catch {
+    totalProductCount.value = null
+  }
+
+  await Promise.all(
+    productTypeList.value.map(async (type) => {
+      try {
+        const result = await getProductList({ page: 1, pageSize: 1, productType: TYPE_CODE_MAP[type.value] })
+        type.count = result.total
+      } catch {
+        type.count = null
+      }
+    })
+  )
+}
 
 function handleSearch() {
   if (searchKeyword.value.trim()) {
