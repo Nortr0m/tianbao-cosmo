@@ -4,12 +4,12 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.insurance.api.compare.dto.AnnuityCompareDTO;
 import com.insurance.api.compare.dto.CriticalIllnessCompareDTO;
 import com.insurance.api.compare.dto.WholeLifeCompareDTO;
+import com.insurance.api.compare.service.CompareLimitResolver;
 import com.insurance.api.compare.service.CompareService;
 import com.insurance.api.compare.vo.CompareItemVO;
 import com.insurance.api.compare.vo.CompareResultVO;
 import com.insurance.api.entity.*;
 import com.insurance.api.mapper.*;
-import com.insurance.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,13 +29,13 @@ public class CompareServiceImpl implements CompareService {
     private final CriticalIllnessProductMapper criticalIllnessProductMapper;
     private final WholeLifeProductMapper wholeLifeProductMapper;
     private final AnnuityProductMapper annuityProductMapper;
+    /** 对比数量的服务端校验（按会员等级，唯一口径见 CompareLimitProperties） */
+    private final CompareLimitResolver compareLimitResolver;
 
     @Override
     public CompareResultVO compareCriticalIllness(CriticalIllnessCompareDTO dto) {
         List<Long> productIds = dto.getProductIds();
-        if (productIds.size() > 5) {
-            throw new BusinessException("最多对比5个产品");
-        }
+        compareLimitResolver.validateCompareSize(productIds);
         List<ProductBase> products = productBaseMapper.selectBatchIds(productIds);
         Map<Long, InsuranceCompany> companyMap = getCompanyMap(products);
         Map<Long, CriticalIllnessProduct> subMap = getCriticalIllnessSubMap(productIds);
@@ -70,9 +70,7 @@ public class CompareServiceImpl implements CompareService {
     @Override
     public CompareResultVO compareWholeLife(WholeLifeCompareDTO dto) {
         List<Long> productIds = dto.getProductIds();
-        if (productIds.size() > 5) {
-            throw new BusinessException("最多对比5个产品");
-        }
+        compareLimitResolver.validateCompareSize(productIds);
         List<ProductBase> products = productBaseMapper.selectBatchIds(productIds);
         Map<Long, InsuranceCompany> companyMap = getCompanyMap(products);
         Map<Long, WholeLifeProduct> subMap = getWholeLifeSubMap(productIds);
@@ -104,9 +102,7 @@ public class CompareServiceImpl implements CompareService {
     @Override
     public CompareResultVO compareAnnuity(AnnuityCompareDTO dto) {
         List<Long> productIds = dto.getProductIds();
-        if (productIds.size() > 5) {
-            throw new BusinessException("最多对比5个产品");
-        }
+        compareLimitResolver.validateCompareSize(productIds);
         List<ProductBase> products = productBaseMapper.selectBatchIds(productIds);
         Map<Long, InsuranceCompany> companyMap = getCompanyMap(products);
         Map<Long, AnnuityProduct> subMap = getAnnuitySubMap(productIds);

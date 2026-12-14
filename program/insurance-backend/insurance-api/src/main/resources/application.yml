@@ -11,6 +11,20 @@ jwt:
   secret: ${JWT_SECRET:insurance-backend-jwt-secret-key-2024-very-long-key-for-local-dev-only}
 
 # ============================================================
+# 业务规则：产品对比数量上限（服务端唯一来源）
+# 前端对应 insurance-web/src/config/membership.ts
+# 小程序对应 insurance-mp/utils/permission.ts
+# ============================================================
+insurance:
+  compare:
+    # 免费用户（含未登录、会员已过期）
+    free: ${COMPARE_LIMIT_FREE:2}
+    # VIP 会员
+    vip: ${COMPARE_LIMIT_VIP:5}
+    # SVIP 会员
+    svip: ${COMPARE_LIMIT_SVIP:8}
+
+# ============================================================
 # 微信配置
 # ============================================================
 wechat:

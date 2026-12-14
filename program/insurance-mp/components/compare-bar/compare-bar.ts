@@ -1,4 +1,6 @@
 // 底部对比悬浮栏组件
+import { MEMBER_LEVEL_CONFIG } from '../../utils/permission';
+
 Component({
   properties: {
     // 已选中的产品列表
@@ -11,10 +13,10 @@ Component({
       }>,
       value: [],
     },
-    // 最大对比数量
+    // 最大对比数量（默认取免费档，实际由页面按会员等级传入）
     maxCount: {
       type: Number,
-      value: 3,
+      value: MEMBER_LEVEL_CONFIG.free.compareLimit,
     },
     // 是否显示
     visible: {

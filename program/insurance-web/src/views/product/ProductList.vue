@@ -251,7 +251,7 @@
 
     <!-- VIP Upgrade Dialog -->
     <el-dialog v-model="vipDialogVisible" title="升级会员" width="400px" align-center>
-      <p>免费用户最多可同时对比3款产品，升级VIP会员可对比更多产品。</p>
+      <p>免费用户最多可同时对比{{ COMPARE_LIMITS.free }}款产品，升级VIP会员可对比{{ COMPARE_LIMITS.vip }}款。</p>
       <template #footer>
         <el-button @click="vipDialogVisible = false">取消</el-button>
         <el-button type="primary" @click="router.push('/vip')">去升级</el-button>
@@ -269,6 +269,8 @@ import { useProduct } from '@/composables/useProduct'
 import { useProductStore } from '@/stores/productStore'
 import { useCompareStore } from '@/stores/compareStore'
 import { useUserStore } from '@/stores/userStore'
+import { usePermission } from '@/composables/usePermission'
+import { COMPARE_LIMITS } from '@/config/membership'
 import { searchCompanies, getAllCompanies } from '@/api/company'
 import type { Company } from '@/api/company'
 import type { ProductType } from '@/api/product'
@@ -289,6 +291,7 @@ const {
 } = useProduct()
 const compareStore = useCompareStore()
 const userStore = useUserStore()
+const { maxCompareCount } = usePermission()
 
 const companyOptions = ref<Company[]>([])
 const companyLoading = ref(false)
@@ -434,12 +437,8 @@ function handleViewDetail(productId: number) {
 }
 
 function handleToggleCompare(productId: number) {
-  const maxFree = 3
-  const maxVip = 5
-  const maxSvip = 8
-  const max = userStore.isVip
-    ? (userStore.vipLevel >= 2 ? maxSvip : maxVip)
-    : maxFree
+  // 上限统一来自 usePermission（单一来源：@/config/membership）
+  const max = maxCompareCount.value
 
   if (!compareStore.isProductSelected(productId) && compareStore.selectedProductIds.length >= max) {
     if (!userStore.isVip) {

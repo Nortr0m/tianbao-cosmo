@@ -1,7 +1,8 @@
 import { computed } from 'vue'
 import { useUserStore } from '@/stores/userStore'
+import { resolveCompareLimit, resolveMemberLevel, type MemberLevel } from '@/config/membership'
 
-export type MemberLevel = 'free' | 'vip' | 'svip'
+export type { MemberLevel }
 
 export function usePermission() {
   const userStore = useUserStore()
@@ -16,11 +17,14 @@ export function usePermission() {
    * - vip: VIP会员 (vipLevel = 1)
    * - svip: SVIP会员 (vipLevel >= 2)
    */
-  const memberLevel = computed<MemberLevel>(() => {
-    if (!isVip.value) return 'free'
-    if (vipLevel.value >= 2) return 'svip'
-    return 'vip'
-  })
+  const memberLevel = computed<MemberLevel>(() =>
+    resolveMemberLevel(isVip.value, vipLevel.value)
+  )
+
+  /**
+   * 获取最大可对比数量（唯一来源：@/config/membership）
+   */
+  const maxCompareCount = computed(() => resolveCompareLimit(isVip.value, vipLevel.value))
 
   /**
    * 判断可对比产品数量
@@ -29,9 +33,7 @@ export function usePermission() {
    */
   function canCompare(count: number): boolean {
     if (!isLoggedIn.value) return false
-    if (memberLevel.value === 'svip') return count <= 8
-    if (memberLevel.value === 'vip') return count <= 5
-    return count <= 3
+    return count <= maxCompareCount.value
   }
 
   /**
@@ -75,15 +77,6 @@ export function usePermission() {
    * VIP及以上可用
    */
   const canUseQrcode = computed(() => isVip.value)
-
-  /**
-   * 获取最大可对比数量
-   */
-  const maxCompareCount = computed(() => {
-    if (memberLevel.value === 'svip') return 8
-    if (memberLevel.value === 'vip') return 5
-    return 3
-  })
 
   /**
    * 检查是否有指定VIP等级

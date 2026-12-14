@@ -1,6 +1,6 @@
 import { Product, ProductType } from '../../../api/product';
 import { getProductList } from '../../../api/product';
-import { getCompareLimit } from '../../../utils/permission';
+import { getCompareLimit, MEMBER_LEVEL_CONFIG } from '../../../utils/permission';
 import { getStorage, setStorage } from '../../../utils/storage';
 
 // 分类Tab数据
@@ -26,7 +26,7 @@ Page({
     compareMode: false,
     compareList: [] as Array<{ id: string; name: string; companyName: string; logo?: string }>,
     showCompareBar: false,
-    maxCompareCount: 3,
+    maxCompareCount: MEMBER_LEVEL_CONFIG.free.compareLimit,
   },
 
   onLoad(options: Record<string, string>) {

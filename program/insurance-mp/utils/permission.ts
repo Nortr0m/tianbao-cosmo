@@ -25,7 +25,7 @@ export const MEMBER_LEVEL_CONFIG: Record<MemberLevel, MemberLevelConfig> = {
   },
   vip: {
     name: 'VIP会员',
-    compareLimit: 3,
+    compareLimit: 5,
     cardWatermark: false,
     cardTemplateAccess: ['basic', 'premium', 'holiday'],
     advancedFilter: true,
@@ -33,7 +33,7 @@ export const MEMBER_LEVEL_CONFIG: Record<MemberLevel, MemberLevelConfig> = {
   },
   svip: {
     name: 'SVIP会员',
-    compareLimit: 5,
+    compareLimit: 8,
     cardWatermark: false,
     cardTemplateAccess: ['basic', 'premium', 'holiday', 'exclusive', 'custom'],
     advancedFilter: true,

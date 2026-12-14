@@ -3,6 +3,7 @@ import { ref, computed, shallowRef } from 'vue'
 import type { CompareParams, CompareResult } from '@/api/compare'
 import type { ProductType } from '@/api/product'
 import { compareProducts, getCompareHistory, saveCompare, deleteCompare as apiDeleteCompare } from '@/api/compare'
+import { COMPARE_LIMITS, MAX_COMPARE_LIMIT } from '@/config/membership'
 
 // 产品类型映射常量（提取到外部，避免每次computed都重新创建）
 const PRODUCT_TYPE_LABEL_MAP: Record<number, string> = {
@@ -12,8 +13,8 @@ const PRODUCT_TYPE_LABEL_MAP: Record<number, string> = {
   4: '健康险'
 }
 
-// 最大对比数量
-const MAX_COMPARE_COUNT = 8
+// 全站硬上限（来自 @/config/membership，仅用于截断，不代表当前用户可用数量）
+const MAX_COMPARE_COUNT = MAX_COMPARE_LIMIT
 
 export const useCompareStore = defineStore('compare', () => {
   // ============= State =============
@@ -117,7 +118,7 @@ export const useCompareStore = defineStore('compare', () => {
    * @param productType 产品类型
    * @param maxCount 最大可选数量
    */
-  function toggleProductSelection(productId: number, productType: number, maxCount: number = MAX_COMPARE_COUNT): { success: boolean; error?: string } {
+  function toggleProductSelection(productId: number, productType: number, maxCount: number = COMPARE_LIMITS.free): { success: boolean; error?: string } {
     const index = selectedProductIds.value.indexOf(productId)
     if (index > -1) {
       // 取消选中

@@ -167,7 +167,7 @@ import { ElMessage } from 'element-plus'
 import { Download, DataLine, ShoppingBag, Setting, Refresh, List, DataAnalysis, Delete, Close, Warning } from '@element-plus/icons-vue'
 import { useCompareStore } from '@/stores/compareStore'
 import { useProductStore } from '@/stores/productStore'
-import { useUserStore } from '@/stores/userStore'
+import { usePermission } from '@/composables/usePermission'
 import { local } from '@/utils/storage'
 import CompareTable from '@/components/business/CompareTable.vue'
 
@@ -175,7 +175,7 @@ const route = useRoute()
 const router = useRouter()
 const compareStore = useCompareStore()
 const productStore = useProductStore()
-const userStore = useUserStore()
+const { maxCompareCount } = usePermission()
 
 const SMART_HIDE_KEY = 'compare_smart_hide'
 
@@ -188,12 +188,7 @@ const compareForm = ref({
 
 const smartHide = ref(local.get<boolean>(SMART_HIDE_KEY) ?? true)
 
-const maxCompareCount = computed(() => {
-  if (!userStore.isLoggedIn) return 0
-  if (!userStore.isVip) return 3
-  return 8
-})
-
+// 可对比数量统一来自 usePermission（单一来源：@/config/membership）
 const selectedProducts = computed(() => {
   return productStore.productList.filter((p) =>
     compareStore.selectedProductIds.includes(p.productId)

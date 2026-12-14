@@ -205,6 +205,7 @@ import {
   Wallet
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/userStore'
+import { COMPARE_LIMITS } from '@/config/membership'
 import { createOrder, getOrderStatus, getVipStatus } from '@/api/vip'
 import type { PaymentResult } from '@/api/vip'
 import { formatDate } from '@/utils/format'
@@ -264,10 +265,10 @@ const plans = ref<VipPlanUI[]>([
     isPopular: false,
     buttonType: '',
     features: [
-      { text: '对比2款产品', enabled: true },
+      { text: `对比${COMPARE_LIMITS.free}款产品`, enabled: true },
       { text: '基础利益演示', enabled: true },
       { text: '默认背景模板', enabled: true },
-      { text: '产品对比5款', enabled: false },
+      { text: `产品对比${COMPARE_LIMITS.vip}款`, enabled: false },
       { text: '固定水印', enabled: false },
       { text: '全部分红率', enabled: false },
       { text: '自定义列', enabled: false },
@@ -287,13 +288,13 @@ const plans = ref<VipPlanUI[]>([
     isPopular: true,
     buttonType: 'primary',
     features: [
-      { text: '对比5款产品', enabled: true },
+      { text: `对比${COMPARE_LIMITS.vip}款产品`, enabled: true },
       { text: '固定水印', enabled: true },
       { text: '全部分红率', enabled: true },
       { text: '自定义列', enabled: true },
       { text: '全部背景模板', enabled: true },
       { text: '个人二维码', enabled: true },
-      { text: '对比2款产品', enabled: true },
+      { text: `对比${COMPARE_LIMITS.free}款产品`, enabled: true },
       { text: '基础利益演示', enabled: true },
       { text: '自定义水印', enabled: false },
       { text: '批量生成卡片', enabled: false }
@@ -310,13 +311,13 @@ const plans = ref<VipPlanUI[]>([
     isPopular: false,
     buttonType: 'success',
     features: [
-      { text: '对比8款产品', enabled: true },
+      { text: `对比${COMPARE_LIMITS.svip}款产品`, enabled: true },
       { text: '自定义水印', enabled: true },
       { text: '自定义背景', enabled: true },
       { text: '批量生成卡片', enabled: true },
       { text: '全部VIP功能', enabled: true },
       { text: '优先客服支持', enabled: true },
-      { text: '对比5款产品', enabled: true },
+      { text: `对比${COMPARE_LIMITS.vip}款产品`, enabled: true },
       { text: '固定水印', enabled: true },
       { text: '全部分红率', enabled: true },
       { text: '自定义列', enabled: true }
@@ -329,7 +330,7 @@ const selectedPlan = computed(() =>
 )
 
 const compareFeatures = ref<CompareFeature[]>([
-  { feature: '产品对比数量', free: '2款', vip: '5款', svip: '8款' },
+  { feature: '产品对比数量', free: `${COMPARE_LIMITS.free}款`, vip: `${COMPARE_LIMITS.vip}款`, svip: `${COMPARE_LIMITS.svip}款` },
   { feature: '基础利益演示', free: true, vip: true, svip: true },
   { feature: '分红实现率调节', free: false, vip: true, svip: true },
   { feature: '自定义利益演示列', free: false, vip: true, svip: true },
